@@ -72,16 +72,16 @@
 .app.dark-mode:not(.apple-theme) .home-tiles .tile { background: rgb(var(--night-tile)); }
 .app.apple-theme.dark-mode .home-tiles .tile { --glass-tint: var(--night-tile); --lens-opacity: .83; }
 
-.app.dark-mode .home-help { color: #f5d5e5; }
-.app.dark-mode .home-help span { color: inherit; background: transparent; border-color: #b77394; }
-.app.dark-mode .home-action-row button:first-child { color: var(--night-text); }
+.app.dark-mode .home-help { color: var(--home-button-text); }
+.app.dark-mode .home-help span { color: inherit; background: transparent; border-color: var(--home-button-border); }
+.app.dark-mode .home-action-row button:first-child { color: var(--home-button-text); }
 .app.dark-mode .home-action-row button:last-child { color: #d3e6ff; }
-.app.dark-mode:not(.apple-theme) .home-help { background: #432739; border-color: #6a455f; }
-.app.dark-mode:not(.apple-theme) .home-action-row button:first-child { background: var(--night-raised); }
+.app.dark-mode:not(.apple-theme) .home-help { background: var(--home-button-bg); border-color: var(--home-button-border); }
+.app.dark-mode:not(.apple-theme) .home-action-row button:first-child { background: var(--home-button-bg); border-color: var(--home-button-border); }
 .app.dark-mode:not(.apple-theme) .home-action-row button:last-child { background: #263e65; }
-.app.apple-theme.dark-mode .home-help { --glass-tint: 111 53 89; --lens-opacity: .65; }
-.app.apple-theme.dark-mode .home-help .guide-icon { background: rgb(255 184 227 / .13); }
-.app.apple-theme.dark-mode .home-action-row button:first-child { --glass-tint: 74 87 114; --lens-opacity: .52; }
+.app.apple-theme.dark-mode .home-help { --glass-tint: 83 91 106; --lens-opacity: .65; }
+.app.apple-theme.dark-mode .home-help .guide-icon { background: rgb(205 215 234 / .16); }
+.app.apple-theme.dark-mode .home-action-row button:first-child { --glass-tint: 42 102 154; --lens-opacity: .52; }
 .app.apple-theme.dark-mode .home-action-row button:last-child { --glass-tint: 57 89 146; --lens-opacity: .59; }
 
 .app.dark-mode .searchbox input { color: var(--night-text); }
