@@ -1,0 +1,138 @@
+:root:has(.app.dark-mode) {
+  color-scheme: dark;
+  background: #080c14;
+}
+
+.app.dark-mode {
+  --night-bg: #101927;
+  --night-panel: #172436;
+  --night-input: #101d2e;
+  --night-raised: #22334b;
+  --night-border: #415671;
+  --night-text: #f0f5fd;
+  --night-muted: #b7c8de;
+  --night-accent: #afd2ff;
+  --night-action: #2b5796;
+  color-scheme: dark;
+  background: var(--night-bg);
+  border-color: var(--night-border);
+  color: var(--night-text);
+}
+
+.app.dark-mode.v5-theme {
+  --night-bg: #15171c;
+  --night-panel: #1d222b;
+  --night-input: #141a24;
+  --night-raised: #262e3d;
+  --night-border: #505e75;
+  --night-action: #245396;
+  outline-color: var(--night-border);
+  background: var(--night-bg);
+}
+
+.app.dark-mode.apple-theme {
+  --night-bg: #101521;
+  --night-panel: #1c2539;
+  --night-input: #141e31;
+  --night-raised: #263650;
+  --night-border: #495d7b;
+  --night-action: #304e84;
+  --apple-ink: var(--night-text);
+  --apple-muted: var(--night-muted);
+  --apple-line: rgb(170 200 245 / .25);
+  --glass-neutral: 52 68 93;
+  --glass-blue: 45 85 150;
+  background: radial-gradient(ellipse at 87% 14%, #242e49, transparent 56%),
+              linear-gradient(160deg, #121b2c, #0d111c) fixed;
+}
+
+.app.dark-mode .topbar { background: #10141c; color: var(--night-text); }
+.app.dark-mode.v5-theme .topbar { background: #101114; }
+.app.dark-mode.apple-theme .topbar { background: linear-gradient(145deg, #263044, #121620); }
+.app.dark-mode .topbar [data-color-switch] { color: var(--night-accent); }
+.app.dark-mode :is(.home-hero, .hero) { background: none; }
+.app.dark-mode .home-wave { opacity: .42; }
+.app.dark-mode.apple-theme .home-wave { opacity: .57; }
+.app.dark-mode.apple-theme::before { opacity: .22; }
+.app.dark-mode .idle-art { opacity: .12; }
+.app.dark-mode :is(.home-hero h1, .hero h1, .home-crest span, .count strong, .doc-abstract strong) { color: var(--night-text); }
+.app.dark-mode :is(.hero p, .home-intro, .count, .demo-note) { color: var(--night-muted); }
+
+.dark-mode .home-tiles .patents { --night-tile: 40 56 77; }
+.dark-mode .home-tiles .brands { --night-tile: 72 43 63; }
+.dark-mode .home-tiles .design { --night-tile: 42 57 101; }
+.dark-mode .home-tiles .software { --night-tile: 32 65 88; }
+.v5-theme.dark-mode .home-tiles .patents { --night-tile: 48 52 61; }
+.v5-theme.dark-mode .home-tiles .brands { --night-tile: 67 45 54; }
+.v5-theme.dark-mode .home-tiles .design { --night-tile: 38 55 89; }
+.v5-theme.dark-mode .home-tiles .software { --night-tile: 36 59 72; }
+.app.dark-mode .home-tiles .tile { color: var(--night-text); }
+.app.dark-mode .home-tiles .tile small { color: var(--night-muted); }
+.app.dark-mode .home-tiles .tile svg { background: transparent; }
+.app.dark-mode:not(.apple-theme) .home-tiles .tile { background: rgb(var(--night-tile)); }
+.app.apple-theme.dark-mode .home-tiles .tile { --glass-tint: var(--night-tile); --lens-opacity: .83; }
+
+.app.dark-mode .home-help { color: #f5d5e5; }
+.app.dark-mode .home-help span { color: inherit; background: transparent; border-color: #b77394; }
+.app.dark-mode .home-action-row button:first-child { color: var(--night-text); }
+.app.dark-mode .home-action-row button:last-child { color: #d3e6ff; }
+.app.dark-mode:not(.apple-theme) .home-help { background: #432739; border-color: #6a455f; }
+.app.dark-mode:not(.apple-theme) .home-action-row button:first-child { background: var(--night-raised); }
+.app.dark-mode:not(.apple-theme) .home-action-row button:last-child { background: #263e65; }
+.app.apple-theme.dark-mode .home-help { --glass-tint: 111 53 89; --lens-opacity: .65; }
+.app.apple-theme.dark-mode .home-help .guide-icon { background: rgb(255 184 227 / .13); }
+.app.apple-theme.dark-mode .home-action-row button:first-child { --glass-tint: 74 87 114; --lens-opacity: .52; }
+.app.apple-theme.dark-mode .home-action-row button:last-child { --glass-tint: 57 89 146; --lens-opacity: .59; }
+
+.app.dark-mode .searchbox input { color: var(--night-text); }
+.app.dark-mode :is(.searchbox input, .field input)::placeholder { color: var(--night-muted); opacity: .82; }
+.app.dark-mode :is(.field span, .ipc-field>span, .ipc-trigger span) { color: var(--night-text); }
+.app.dark-mode :is(.ipc-choice span, .ipc-class span, .nice-field .nice-note, .nice-group-toggle small) { color: var(--night-muted); }
+.app.dark-mode :is(.ipc-options, .ipc-section, .nice-group, .nice-actions) { border-color: var(--night-border); }
+.app.dark-mode :is(.filter-toggle, .chip, .filter-toggle .filter-icon, .filter-toggle .chevron, .ipc-trigger .ipc-caret, .external-icon) { color: var(--night-accent); }
+.app.dark-mode .filter-clear { color: var(--night-accent); border-inline-start-color: var(--night-border); }
+.app.dark-mode .filter-clear:hover { background: rgb(170 208 255 / .12); }
+.app.dark-mode :is(.nice-plus, .nice-item strong) { background: #293d5d; color: var(--night-accent); border-color: var(--night-border); }
+.app.dark-mode :is(.ipc-trigger, .ipc-expand, .ipc-none, .ipc-choice, .ipc-class, .nice-group-toggle, .nice-actions button) { color: var(--night-text); }
+
+.app.dark-mode:not(.apple-theme) :is(.searchbox, .filter-panel, .ipc-picker, .nice-actions) {
+  background: var(--night-panel);
+  border-color: var(--night-border);
+}
+.app.dark-mode:not(.apple-theme) :is(.field input, .ipc-trigger, .ipc-none, .nice-group-toggle) {
+  background: var(--night-input);
+  border-color: var(--night-border);
+  color: var(--night-text);
+}
+.app.dark-mode:not(.apple-theme) :is(.filter-toggle, .chip, .ipc-class, .ipc-expand, .nice-actions button) {
+  background: var(--night-raised);
+  border-color: var(--night-border);
+}
+.app.dark-mode:not(.apple-theme) :is(.ipc-choice:hover, .ipc-class:hover, .nice-group-toggle:hover, .filter-toggle:hover, .chip:hover) { background: #2a4261; }
+.app.dark-mode:not(.apple-theme) :is(.ipc-choice, .ipc-class, .ipc-none).selected { background: #31517c; color: #eff7ff; }
+.app.dark-mode:not(.apple-theme) :is(.searchbox .go, .bottom button, .bottom .results-bottom button:first-child, .nice-actions button:last-child) { background: var(--night-action); color: #fff; }
+.app.dark-mode:not(.apple-theme):not(.v5-theme) .bottom { background: rgb(16 25 39 / .93); box-shadow: none; }
+
+.app.dark-mode.apple-theme .filter-panel { background: rgb(28 37 57 / .73); border-color: var(--night-border); }
+.app.dark-mode.apple-theme :is(.searchbox, .field input, .ipc-picker, .card, .legacy-card) { --glass-tint: 30 42 63; --glass-rim: rgb(150 181 233 / .31); color: var(--night-text); }
+.app.dark-mode.apple-theme :is(.filter-toggle, .chip) { --glass-tint: 50 86 137; --lens-opacity: .65; }
+.app.dark-mode.apple-theme :is(.ipc-choice, .ipc-class, .ipc-none).selected { --glass-tint: 70 107 164; }
+.app.dark-mode.apple-theme .nice-actions { background: rgb(20 30 49 / .94); }
+.app.dark-mode.apple-theme :is(.card, .legacy-card) { --lens-opacity: .78; }
+.app.dark-mode.apple-theme :is(button:not(.theme-switch, .filter-clear), .card, .legacy-card)::after { opacity: .46; }
+
+.app.dark-mode:not(.apple-theme) :is(.card, .visual-results .legacy-card, .card:hover, .visual-results .legacy-card:hover) {
+  background: var(--night-panel);
+  border-color: var(--night-border);
+  box-shadow: none;
+}
+.app.dark-mode :is(.card-title, .visual-results .legacy-card-heading, .doc-abstract) { border-color: var(--night-border); color: var(--night-text); }
+.app.dark-mode :is(.card-body, .visual-results .legacy-card-meta, .visual-results .legacy-card-meta span) { color: var(--night-muted); }
+/* Mark artwork keeps its original colors on a light preview surface. */
+.app.dark-mode .visual-results .legacy-logo { background: #f0f4fb; border-radius: 6px; }
+.dark-mode :is(.status-badge, .status-dot).active { --status-bg: #203d33; --status-ink: #9de7ba; }
+.dark-mode :is(.status-badge, .status-dot).expired { --status-bg: #482b39; --status-ink: #ffb6c1; }
+.dark-mode :is(.status-badge, .status-dot).unknown { --status-bg: #303848; --status-ink: #d2dbe9; }
+.dark-mode :is(.status-badge, .status-dot).soon { --status-bg: #493622; --status-ink: #ffd091; }
+.dark-mode :is(.status-badge, .status-dot).possible { --status-bg: #3d2c53; --status-ink: #dcc3ff; }
+.app.dark-mode :is(button, input, [tabindex]):focus-visible { outline-color: #9fc9ff; }
