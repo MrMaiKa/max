@@ -5,16 +5,16 @@ const categories = {
  software: {title:'Софт', tab:'Программы для ЭВМ', subtitle:'Программы для ЭВМ и базы данных'}
 };
 const patents=[
- ['Способ управления ДВС','RU 2288369 C2 · 2006.11.27','Открытое акционерное общество «АВТОВАЗ» (RU)','2004122937/06 · 2004.07.26',false],
- ['Способ пуска ДВС','RU 2290529 C1 · 2006.12.27','Людин Николай Александрович (RU)','2004122937/06 · 2004.07.26',true],
- ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 2677020 C2 · 15.01.2019','ФРИВЭЛЬ АБ (SE)','2017123456 · 2017.04.12',false],
- ['Двигатель внутреннего сгорания','RU 205168 U1 · 29.06.2021','Транспортейшн АйПи Холдингс, ЛЛС (US)','2020140789 · 2020.12.11',false],
- ['Двигатель внутреннего сгорания','RU 209540 U1 · 17.03.2022','Пауэрхаус Энджин Солюшнз Свитселенд АйПи Холдинг ГмбХ (CH)','2021116482 · 2021.06.03',false],
- ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 2705346 C1 · 06.11.2019','ТОЙОТА ДЗИДОСЯ КАБУСИКИ КАЙСЯ (JP)','2018137452 · 2018.10.22',false],
- ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 85443 U1 · 10.08.2009','ГОУ ВПО Московский государственный университет леса (RU)','2009115863 · 2009.04.23',false],
- ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 2566092 C1 · 20.10.2015','ТОЙОТА ДЗИДОСЯ КАБУСИКИ КАЙСЯ (JP)','2014107922 · 2014.03.03',false],
- ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 136095 U1 · 27.12.2013','Брусин Леонид Давидович (RU)','2013126826 · 2013.06.10',false],
- ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 2396449 C1 · 10.08.2010','ТОЙОТА ДЗИДОСЯ КАБУСИКИ КАЙСЯ (JP)','2009100929 · 2009.01.13',false]
+ ['Способ управления ДВС','RU 2288369 C2 · 27.11.2006','Открытое акционерное общество «АВТОВАЗ» (RU)','2004122937/06 · 26.07.2004',false],
+ ['Способ пуска ДВС','RU 2290529 C1 · 27.12.2006','Людин Николай Александрович (RU)','2004122937/06 · 26.07.2004',true],
+ ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 2677020 C2 · 15.01.2019','ФРИВЭЛЬ АБ (SE)','2017123456 · 12.04.2017',false],
+ ['Двигатель внутреннего сгорания','RU 205168 U1 · 29.06.2021','Транспортейшн АйПи Холдингс, ЛЛС (US)','2020140789 · 11.12.2020',false],
+ ['Двигатель внутреннего сгорания','RU 209540 U1 · 17.03.2022','Пауэрхаус Энджин Солюшнз Свитселенд АйПи Холдинг ГмбХ (CH)','2021116482 · 03.06.2021',false],
+ ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 2705346 C1 · 06.11.2019','ТОЙОТА ДЗИДОСЯ КАБУСИКИ КАЙСЯ (JP)','2018137452 · 22.10.2018',false],
+ ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 85443 U1 · 10.08.2009','ГОУ ВПО Московский государственный университет леса (RU)','2009115863 · 23.04.2009',false],
+ ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 2566092 C1 · 20.10.2015','ТОЙОТА ДЗИДОСЯ КАБУСИКИ КАЙСЯ (JP)','2014107922 · 03.03.2014',false],
+ ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 136095 U1 · 27.12.2013','Брусин Леонид Давидович (RU)','2013126826 · 10.06.2013',false],
+ ['ДВИГАТЕЛЬ ВНУТРЕННЕГО СГОРАНИЯ','RU 2396449 C1 · 10.08.2010','ТОЙОТА ДЗИДОСЯ КАБУСИКИ КАЙСЯ (JP)','2009100929 · 13.01.2009',false]
 ];
 const brands = [
  ['АЛЕНКА','2025747941 · 06.05.2025','Калашников Дмитрий Вениаминович','АЛЕНКА', 'd5b5322c329c11f0b57d0242ac110002_1_02173624.jpg'],
@@ -28,20 +28,21 @@ const brands = [
  ['АЛЁНКА','2018728473 · 06.07.2018','Публичное акционерное общество Московская кондитерская фабрика Красный Октябрь','Алёнка', 'fdd2d17c5e6511ee99ca0242ac110002_1_01157114.jpg'],
  ['АЛЁНКА','2017745881 · 13.11.2017','Публичное акционерное общество Московская кондитерская фабрика Красный Октябрь','АЛЁНКА', '645668fee04111ed82bc186024fa64db_1_01350728.jpg']
 ];
+// The application numbers, filing dates and authors below are fictional demo data.
 const design = [
- ['Настольный светильник','RU 133514 S · 2025.03.14','ООО «Линия света» (RU)','СВЕТ', '', '916. Лампа скорпион_160x160_6da.jpg'],
- ['Корпус светильника','RU 132890 S · 2024.12.05','Петрова Анна Сергеевна (RU)','ФОРМА', '', '2938. Люстра макет_160x160_6da.jpg'],
- ['Подвесной светильник','RU 131745 S · 2024.09.18','ООО «Атмосфера» (RU)','СВЕТ', '', '920. Лампа шишка_160x160_6da.jpg'],
- ['Уличный светильник','RU 129318 S · 2023.11.21','АО «Городской дизайн» (RU)','ЛУЧ', '', '26. Лампа уличный фонарь_160x160_6da.jpg'],
- ['Светильник декоративный','RU 128730 S · 2023.07.07','Иванов Михаил Андреевич (RU)','ЛИНИЯ', '', '2854. Светильник Звёздная ночь_160x160_6da.jpg'],
- ['Светильник потолочный','RU 127520 S · 2023.03.14','ООО «Архитектура света» (RU)','ФОРМА', '', '2677. Макет люстры_160x160_6da.jpg'],
- ['Бра настенное','RU 126841 S · 2022.10.10','Соколова Мария Игоревна (RU)','ЛУЧ', '', '2886. Ночник Сад_160x160_6da.jpg'],
- ['Светильник модульный','RU 125714 S · 2022.05.04','АО «Световые системы» (RU)','МОДУЛЬ', '', '63. Набор светильников_160x160_6da.jpg'],
- ['Лампа настольная','RU 124615 S · 2021.12.12','ООО «Предмет» (RU)','ЛИНИЯ', '', '67. Лампа мечеть_160x160_6da.jpg'],
- ['Светильник переносной','RU 123608 S · 2021.08.20','Кузнецов Олег Павлович (RU)','СВЕТ', '', '2756. Макет ночника Звезда_160x160_6da.jpg']
+ ['Настольный светильник','RU 133514 S · 14.03.2025','ООО «Линия света» (RU)','СВЕТ', '2024507142 · 19.09.2024', 'Зорин Артём Вячеславович', '916. Лампа скорпион_160x160_6da.jpg'],
+ ['Корпус светильника','RU 132890 S · 05.12.2024','Петрова Анна Сергеевна (RU)','ФОРМА', '2024502869 · 16.04.2024', 'Беляева Варвара Денисовна', '2938. Люстра макет_160x160_6da.jpg'],
+ ['Подвесной светильник','RU 131745 S · 18.09.2024','ООО «Атмосфера» (RU)','СВЕТ', '2023508016 · 08.11.2023', 'Филатов Мирон Алексеевич', '920. Лампа шишка_160x160_6da.jpg'],
+ ['Уличный светильник','RU 129318 S · 21.11.2023','АО «Городской дизайн» (RU)','ЛУЧ', '2023502718 · 04.04.2023', 'Ильина Кира Максимовна', '26. Лампа уличный фонарь_160x160_6da.jpg'],
+ ['Светильник декоративный','RU 128730 S · 07.07.2023','Иванов Михаил Андреевич (RU)','ЛИНИЯ', '2022509731 · 14.12.2022', 'Шувалов Матвей Ильич', '2854. Светильник Звёздная ночь_160x160_6da.jpg'],
+ ['Светильник потолочный','RU 127520 S · 14.03.2023','ООО «Архитектура света» (RU)','ФОРМА', '2022505128 · 12.07.2022', 'Демидова Валерия Андреевна', '2677. Макет люстры_160x160_6da.jpg'],
+ ['Бра настенное','RU 126841 S · 10.10.2022','Соколова Мария Игоревна (RU)','ЛУЧ', '2022501397 · 17.02.2022', 'Климов Ярослав Олегович', '2886. Ночник Сад_160x160_6da.jpg'],
+ ['Светильник модульный','RU 125714 S · 04.05.2022','АО «Световые системы» (RU)','МОДУЛЬ', '2021507496 · 22.09.2021', 'Рябова Арина Михайловна', '63. Набор светильников_160x160_6da.jpg'],
+ ['Лампа настольная','RU 124615 S · 12.12.2021','ООО «Предмет» (RU)','ЛИНИЯ', '2021502684 · 15.04.2021', 'Власов Глеб Романович', '67. Лампа мечеть_160x160_6da.jpg'],
+ ['Светильник переносной','RU 123608 S · 20.08.2021','Кузнецов Олег Павлович (RU)','СВЕТ', '2020508049 · 06.11.2020', 'Лебедева Софья Антоновна', '2756. Макет ночника Звезда_160x160_6da.jpg']
 ];
 const software=[
- ['Система учета интеллектуальной собственности','RU 2025660441 · 2025.05.20','ООО «Цифровые решения» (RU)','2025612843 · 2025.04.18',true],['Программа управления документами','RU 2025660132 · 2025.04.11','АО «ТехноСофт» (RU)','2025611102 · 2025.03.01',true],['Платформа аналитики данных','RU 2025660017 · 2025.02.28','ООО «Аналитика» (RU)','2025610031 · 2025.01.15',true],['Модуль электронного архива','RU 2024687529 · 2024.11.26','Иванов Павел Алексеевич (RU)','2024682456 · 2024.10.04',true],['Программа автоматизации производства','RU 2024683106 · 2024.09.17','АО «Промсистемы» (RU)','2024680402 · 2024.08.02',true],['База данных технических решений','RU 2024629715 · 2024.08.12','ООО «Датасфера» (RU)','2024624217 · 2024.07.03',true],['Программный комплекс мониторинга','RU 2024681790 · 2024.06.25','ООО «Монитор» (RU)','2024680004 · 2024.05.20',true],['Система обработки изображений','RU 2023689241 · 2023.12.18','АО «Визуальные технологии» (RU)','2023685207 · 2023.11.06',true],['Программа планирования задач','RU 2023684105 · 2023.08.24','Петрова Елена Викторовна (RU)','2023680254 · 2023.07.11',true],['База данных исследовательских проектов','RU 2023627409 · 2023.05.15','ФГБОУ ВО «Технический университет» (RU)','2023623115 · 2023.04.03',true]
+ ['Система учета интеллектуальной собственности','RU 2025660441 · 20.05.2025','ООО «Цифровые решения» (RU)','2025612843 · 18.04.2025',true],['Программа управления документами','RU 2025660132 · 11.04.2025','АО «ТехноСофт» (RU)','2025611102 · 01.03.2025',true],['Платформа аналитики данных','RU 2025660017 · 28.02.2025','ООО «Аналитика» (RU)','2025610031 · 15.01.2025',true],['Модуль электронного архива','RU 2024687529 · 26.11.2024','Иванов Павел Алексеевич (RU)','2024682456 · 04.10.2024',true],['Программа автоматизации производства','RU 2024683106 · 17.09.2024','АО «Промсистемы» (RU)','2024680402 · 02.08.2024',true],['База данных технических решений','RU 2024629715 · 12.08.2024','ООО «Датасфера» (RU)','2024624217 · 03.07.2024',true],['Программный комплекс мониторинга','RU 2024681790 · 25.06.2024','ООО «Монитор» (RU)','2024680004 · 20.05.2024',true],['Система обработки изображений','RU 2023689241 · 18.12.2023','АО «Визуальные технологии» (RU)','2023685207 · 06.11.2023',true],['Программа планирования задач','RU 2023684105 · 24.08.2023','Петрова Елена Викторовна (RU)','2023680254 · 11.07.2023',true],['База данных исследовательских проектов','RU 2023627409 · 15.05.2023','ФГБОУ ВО «Технический университет» (RU)','2023623115 · 03.04.2023',true]
 ];
 const data={patents,brands,design,software};
 const statusLabels = {
@@ -124,22 +125,28 @@ const patentCollections = [
    ['small', 'Страны с малым патентным фондом']
  ]]
 ];
+const patentFilterChoices = {
+ collection: Object.fromEntries(patentCollections.flatMap(([, entries]) => entries)),
+ status: statusLabels
+};
 const filterLabels = {
  number:'Номер документа', application:'Номер заявки', registration:'Номер регистрации',
  owner:'Правообладатель', author:'Автор', applicant:'Заявитель',
- collection:'Поисковые массивы', status:'Правовой статус'
+ collection:'Страны', status:'Правовой статус'
 };
 const classifierNames = {ipc:'МПК', nice:'МКТУ', locarno:'МКПО'};
 const state = {
- screen:'home', category:null, query:'', filters:false, expanded:null, resultPage:1,
- filterValues:{}, selectedClasses:[], brandTypes:[], pickerOpen:false,
+ screen:'home', category:null, query:'', showSearchTabs:false, filters:false, expanded:null, resultPage:1, helpExpanded:false,
+ filterValues:{}, selectedClasses:[], brandTypes:[], pickerOpen:false, patentPickers:new Set(),
  pickerExpanded:null, pickerQuery:'', image:null, imageError:'', imagePending:false, requestId:0
 };
 let appliedFilters = filterSnapshot();
-let matchedRecords = [];
+let resultRecords = [];
 
 function filterSnapshot() {
- const values = Object.fromEntries(Object.entries(state.filterValues).sort(([a], [b]) => a.localeCompare(b)));
+ const values = Object.fromEntries(Object.entries(state.filterValues)
+   .sort(([a], [b]) => a.localeCompare(b))
+   .map(([field, value]) => [field, Array.isArray(value) ? [...value].sort() : value]));
  return JSON.stringify([values, [...state.selectedClasses].sort(), [...state.brandTypes].sort()]);
 }
 
@@ -154,6 +161,7 @@ function resetFilters() {
  state.pickerOpen = false;
  state.pickerExpanded = null;
  state.pickerQuery = '';
+ state.patentPickers.clear();
 }
 
 function resetResultFilters() {
@@ -165,13 +173,16 @@ function resetResultFilters() {
 function resultChips() {
  const chips = Object.entries(state.filterValues).flatMap(([field, value]) => {
    if (!value || !filterLabels[field]) return [];
-   const collection = patentCollections.flatMap(([, items]) => items).find(([code]) => code === value);
-   return [{field, label: filterLabels[field] + ': ' + (statusLabels[value] || collection?.[1] || value)}];
+   if (Array.isArray(value)) return value.map(option => ({
+     field, option, label: filterLabels[field] + ': ' + patentFilterChoices[field][option]
+   }));
+   return [{field, label: filterLabels[field] + ': ' + value}];
  });
  const dateFrom = state.filterValues.dateFrom;
  if (dateFrom) {
    const dateTo = state.filterValues.dateTo;
-   const label = dateTo ? dateFrom + ' – ' + dateTo : dateFrom;
+   const label = [dateFrom, dateTo].filter(value => value?.trim())
+     .map(value => value.trim().replaceAll(' ', '.')).join(' – ');
    chips.push({field:'dateFrom', label:'Дата: ' + label});
  }
  const classifier = categories[state.category].classifier;
@@ -191,6 +202,7 @@ function removeResultChip(index) {
  if (!chip) return;
  if (chip.code) state.selectedClasses = state.selectedClasses.filter(code => code !== chip.code);
  if (chip.field === 'brandTypes') state.brandTypes = [...defaultBrandTypes];
+ else if (chip.option) setPatentChoices(chip.field, state.filterValues[chip.field].filter(option => option !== chip.option));
  else if (chip.field) delete state.filterValues[chip.field];
  if (chip.field === 'dateFrom') {
    delete state.filterValues.dateTo;
@@ -225,7 +237,9 @@ function themeCrest(onHome=false) {
  const crestClass = onHome ? 'home-crest' : 'section-crest';
  return `<button class="${crestClass} theme-switch" type="button" aria-label="Сменить оформление" data-theme-switch><img src="assets/rospatent-emblem.png" width="502" height="347" alt="">${onHome?'<span>Роспатент</span>':''}</button>`;
 }
-function hero(cat){const c=categories[cat];return `<section class="hero">${headerWave()}<div class="hero-copy"><h1>${c.title}</h1><p>${c.subtitle}</p></div>${themeCrest()}</section>`}
+function hero({title, subtitle}) {
+ return `<section class="hero">${headerWave()}<div class="hero-copy"><h1 tabindex="-1">${title}</h1>${subtitle ? `<p>${subtitle}</p>` : ''}</div>${themeCrest()}</section>`;
+}
 function isVisualSearch() {
  return state.category === 'brands' || state.category === 'design';
 }
@@ -244,7 +258,15 @@ function searchbox(placeholder) {
    preview + (message ? '<p class="image-message" role="status">' + safe(message) + '</p>' : '');
 }
 function resultPageCount() {
- return matchedRecords.length ? demoResultPages : 1;
+ return resultRecords.length ? demoResultPages : 1;
+}
+
+function resultPageSize() {
+ return Math.min(resultsPerPage, resultRecords.length);
+}
+
+function resultCount() {
+ return resultPageSize() * resultPageCount();
 }
 
 function bottom(results=false) {
@@ -270,10 +292,10 @@ function bottom(results=false) {
 
 function resultPageCards(renderCard) {
  const pageIndex = state.resultPage - 1;
- const pageSize = Math.min(resultsPerPage, matchedRecords.length);
+ const pageSize = resultPageSize();
  const offset = pageIndex * pageSize;
  return Array.from({length: pageSize}, (_, position) => {
-   const {row, index} = matchedRecords[(pageIndex + position) % matchedRecords.length];
+   const {row, index} = resultRecords[(pageIndex + position) % resultRecords.length];
    return renderCard(row, index, offset + position + 1);
  }).join('');
 }
@@ -409,8 +431,59 @@ function textFilter(key) {
  return '<label class="field"><span>' + filterLabels[key] + '</span><input data-filter="' + key + '" autocomplete="off"></label>';
 }
 
-function selectFilter(key, title, choices) {
- return '<label class="field"><span>' + title + '</span><select data-filter="' + key + '">' + choices + '</select></label>';
+function setPatentChoices(field, choices) {
+ if (choices.length) state.filterValues[field] = choices;
+ else delete state.filterValues[field];
+}
+
+function patentFilterOption(field, code, label) {
+ const selected = state.filterValues[field]?.includes(code) || false;
+ const dot = field === 'status' ? `<span class="status-dot ${code}" aria-hidden="true"></span>` : '';
+ return `<button class="ipc-class patent-filter-option ${selected ? 'selected' : ''}" type="button"
+   data-patent-option="${code}" aria-pressed="${selected}">${dot}<span>${safe(label)}</span></button>`;
+}
+
+function patentFilterPicker(field, emptyLabel) {
+ const open = state.patentPickers.has(field);
+ const selected = state.filterValues[field] || [];
+ const summary = selected.length ? `Выбрано (${selected.length})` : emptyLabel;
+ const title = filterLabels[field];
+ let options = '';
+ if (open && field === 'collection') {
+   options = patentCollections.map(([group, entries], index) => {
+     if (entries.length === 1 && entries[0][1] === group) return patentFilterOption(field, ...entries[0]);
+     const groupId = `collection-${index}`;
+     const expanded = state.patentPickers.has(groupId);
+     return `<div class="ipc-section">
+       <button class="ipc-class patent-filter-option" type="button" data-patent-picker="${groupId}"
+         aria-expanded="${expanded}" aria-controls="${groupId}">
+         <strong aria-hidden="true">${expanded ? '−' : '+'}</strong><span>${safe(group)}</span>
+       </button>
+       ${expanded ? `<div class="ipc-children" id="${groupId}">
+         ${entries.map(([code, label]) => patentFilterOption(field, code, label)).join('')}
+       </div>` : ''}
+     </div>`;
+   }).join('');
+ } else if (open) {
+   options = Object.entries(patentFilterChoices[field]).map(([code, label]) => patentFilterOption(field, code, label)).join('');
+ }
+ return `<div class="field ipc-field" data-patent-filter="${field}">
+   <span id="patent-${field}-label">${title}</span>
+   <div class="ipc-picker">
+     <button class="ipc-trigger" type="button" data-patent-picker="${field}" aria-expanded="${open}"
+       aria-labelledby="patent-${field}-label patent-${field}-summary" aria-controls="patent-${field}-options">
+       <span id="patent-${field}-summary">${summary}</span><span class="ipc-caret" aria-hidden="true">${open ? '⌃' : '⌄'}</span>
+     </button>
+     ${open ? `<div class="ipc-options" id="patent-${field}-options">
+       ${options}
+       <div class="nice-actions patent-filter-actions">
+         <button type="button" data-patent-filter-action="all">Выбрать все</button>
+         <button type="button" data-patent-filter-action="clear">Сбросить выбор</button>
+         <button type="button" data-patent-picker="${field}">Готово</button>
+       </div>
+     </div>` : ''}
+   </div>
+ </div>`;
 }
 
 function dateFilter(cat) {
@@ -440,19 +513,8 @@ function brandTypeFilter() {
 function filterFields(cat) {
  let extra = '';
  if (cat === 'patents') {
-   const collections = patentCollections.map(([group, entries]) =>
-     entries.length === 1 && entries[0][1] === group
-       ? '<option value="' + entries[0][0] + '">' + group + '</option>'
-       : '<optgroup label="' + group + '">' + entries.map(([code, title]) =>
-         '<option value="' + code + '">' + title + '</option>').join('') + '</optgroup>').join('');
    extra = textFilter('author') + textFilter('applicant') +
-     selectFilter('collection', filterLabels.collection, '<option value="">Все массивы</option>' + collections) +
-     '<fieldset class="field status-filter"><legend>Правовой статус</legend><div class="checks">' +
-     '<label><input type="radio" name="status" data-filter="status" value=""> Все статусы</label>' +
-     Object.entries(statusLabels).map(([status, label]) =>
-       '<label><input type="radio" name="status" data-filter="status" value="' + status + '">' +
-       '<span class="status-dot ' + status + '" aria-hidden="true"></span>' + label + '</label>').join('') +
-     '</div></fieldset>';
+     patentFilterPicker('collection', 'Все страны') + patentFilterPicker('status', 'Все статусы');
  }
  if (cat === 'brands') extra = brandTypeFilter() + textFilter('applicant');
  if (cat === 'design') extra = textFilter('applicant');
@@ -471,7 +533,31 @@ function guideIcon() {
  return `<span class="guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.8C9.4 4.2 6.4 3.9 3.5 4.7v13.2c2.9-.8 5.9-.5 8.5 1.1 2.6-1.6 5.6-1.9 8.5-1.1V4.7c-2.9-.8-5.9-.5-8.5 1.1Zm0 0V19M6.3 8.5c1.1 0 2.1.2 3 .6m-3 3c1.1 0 2.1.2 3 .6m5.4-3.6c.9-.4 1.9-.6 3-.6m-3 4.2c.9-.4 1.9-.6 3-.6"/></svg></span>`;
 }
 function home(){const appleTheme = currentTheme === 'apple';return `${header()}<div class="home-content"><section class="home-hero">${headerWave()}<h1>Найти объект<br>интеллектуальной<br>собственности</h1>${themeCrest(true)}</section><p class="home-intro">Изобретения, полезные модели, товарные знаки, промышленные образцы, программы для ЭВМ, базы данных и интегральные схемы.</p>${searchbox('Найти по названию...')}<div class="home-tiles"><button class="tile patents" data-cat="patents">${tileIcon('patents')}<span class="tile-copy"><strong>Патенты</strong><small>Изобретения и <br>полезные модели</small></span></button><button class="tile brands" data-cat="brands"><span class="tile-copy"><strong>Бренды</strong><small>Товарные знаки, <br>логотипы и наименования</small></span>${tileIcon('brands')}</button><button class="tile design" data-cat="design">${tileIcon('design')}<span class="tile-copy"><strong>Дизайны</strong><small>Промышленные <br>образцы</small></span></button><button class="tile software" data-cat="software"><span class="tile-copy"><strong>Софт</strong><small>Программы для ЭВМ, базы <br>данных и топологии</small></span>${tileIcon('software')}</button></div><div class="home-actions"><button class="home-help" data-action="help">${appleTheme?guideIcon():'<span>?</span>'}Как искать</button><div class="home-action-gap" aria-hidden="true"></div><div class="home-action-row"><button data-action="platform">Перейти на платформу<span>↗</span></button><button data-action="menu">В меню</button></div></div></div>`}
-function search(){return `${header()}${hero(state.category)}<div class="page">${searchbox('Введите запрос ...')}<button class="filter-toggle" data-action="toggle-filters" aria-expanded="${state.filters}"><span class="chevron" aria-hidden="true"></span><span class="filter-label">Фильтры</span></button>${state.filters?filterFields(state.category):'<div class="idle-art"></div>'}</div>${bottom()}`}
+function search(){return `${header()}${hero(categories[state.category])}<div class="page">${searchbox('Введите запрос ...')}<button class="filter-toggle" data-action="toggle-filters" aria-expanded="${state.filters}"><span class="chevron" aria-hidden="true"></span><span class="filter-label">Фильтры</span></button>${state.filters?filterFields(state.category):'<div class="idle-art"></div>'}</div>${bottom()}`}
+
+function help() {
+ return `${header()}${hero({title:'Как искать'})}
+   <div class="page search-guide">
+     <p>Переключайтесь между всеми вариантами поиска или выберите конкретный.</p>
+     <p>Настройте фильтры для более точных результатов.</p>
+     <p>Нажмите на результат, чтобы посмотреть подробную информацию, или на стрелку <span aria-hidden="true">↗</span>, чтобы открыть полную карточку.</p>
+     <p>Чтобы сохранить сводку по результатам в чате с ботом, нажмите «Отправить результаты в чат» и вставьте скопированный текст в чат.</p>
+     <button class="guide-toggle" type="button" data-action="toggle-guide" aria-expanded="${state.helpExpanded}" aria-controls="guide-objects">
+       Коротко об объектах интеллектуальной собственности
+       <span aria-hidden="true">${state.helpExpanded ? '−' : '+'}</span>
+     </button>
+     <dl class="guide-objects" id="guide-objects"${state.helpExpanded ? '' : ' hidden'}>
+       <dt>Что такое патенты</dt>
+       <dd>Патент — документ, который подтверждает авторство и исключительное право на изобретение, полезную модель или промышленный образец.</dd>
+       <dt>Что такое товарные знаки (ТЗ)</dt>
+       <dd>Товарный знак помогает отличать товары или услуги одного производителя от других. Им может быть название, логотип или их сочетание.</dd>
+       <dt>Что такое промышленные образцы (ПО)</dt>
+       <dd>Промышленный образец описывает внешний вид изделия. Например, форму светильника, оформление упаковки или рисунок на корпусе.</dd>
+       <dt>Что такое программы для ЭВМ</dt>
+       <dd>Программа для ЭВМ — набор команд и данных, с помощью которых компьютер выполняет определённую задачу. Например, обрабатывает изображения или ведёт учёт.</dd>
+     </dl>
+   </div>${bottom()}`;
+}
 
 function registryRedirect(registry, reference, label) {
  const documentNumber = reference.match(/^(?:RU\s+)?(\d+)\b/i)?.[1];
@@ -514,13 +600,13 @@ const brandRegistrations = {
 function visualFields(row, index, category) {
  return category === 'brands'
    ? {application:row[1], registration:brandRegistrations[index] || ''}
-   : {application:row[4] || '', registration:row[1]};
+   : {application:row[4] || '', registration:row[1], author:row[5] || ''};
 }
 
 function visualCard(row, index, number) {
  const brand = state.category === 'brands';
  const expanded = state.expanded === index;
- const {application, registration} = visualFields(row, index, state.category);
+ const {application, registration, author} = visualFields(row, index, state.category);
  const redirect = brand
    ? (registration ? registryRedirect('RUTM', registration, 'товарный знак') : registryRedirect('RUTMAP', application, 'заявку на товарный знак'))
    : registryRedirect('RUDE', registration, 'промышленный образец');
@@ -531,7 +617,8 @@ function visualCard(row, index, number) {
    visualImage(row) +
    '" alt="' + safe((brand ? 'Товарный знак: ' : 'Промышленный образец: ') + row[0]) + '">' +
    '<div class="legacy-card-meta"><p>Номер заявки: ' + field(application) + '</p><p>Номер регистрации: ' +
-   field(registration) + '</p><p>Правообладатель: ' + safe(row[2]) + '</p></div></article>';
+   field(registration) + '</p><p>Правообладатель: ' + safe(row[2]) + '</p>' +
+   (author ? '<p>Автор: ' + safe(author) + '</p>' : '') + '</div></article>';
 }
 
 function searchTabs() {
@@ -543,29 +630,31 @@ function searchTabs() {
 function results() {
  const visual = isVisualSearch();
  const chips = resultChips();
- return header() + hero(state.category) + '<div class="page ' + (visual ? 'visual-results' : '') + '">' +
-   searchbox('Введите запрос ...') + searchTabs() +
+ return header() + hero(categories[state.category]) + '<div class="page ' + (visual ? 'visual-results' : '') + '">' +
+   searchbox('Введите запрос ...') + (state.showSearchTabs ? searchTabs() : '') +
    '<div class="result-filter-group"><button class="filter-toggle" data-action="open-result-filters">' +
    '<span class="filter-icon" aria-hidden="true">☷</span><span class="filter-label">Фильтры</span></button>' +
    '<button class="filter-clear" type="button" data-action="reset" aria-label="Сбросить фильтры" title="Сбросить фильтры"></button></div>' +
    (chips.length ? '<div class="chips">' + chips.map(({label}, index) => '<button class="chip" type="button" data-chip="' +
      index + '" title="' + safe(label) + '">' + safe(label) + ' &nbsp;×</button>').join('') +
      '<button class="chip more-filters" type="button" data-more-filters data-action="open-result-filters" aria-label="Показать все фильтры" hidden>...</button></div>' : '') +
-   '<p class="count" aria-live="polite">Найдено: <strong>' + matchedRecords.length + '</strong></p>' +
-   (matchedRecords.length ? '<div class="' + (visual ? 'legacy-cards' : 'cards') + '">' +
+   '<p class="count" aria-live="polite">Найдено: <strong>' + resultCount() + '</strong></p>' +
+   (resultRecords.length ? '<div class="' + (visual ? 'legacy-cards' : 'cards') + '">' +
      resultPageCards(visual ? visualCard : resultCard) + '</div>' : '<p class="empty-results">По заданным условиям ничего не найдено.</p>') +
    '</div>' + bottom(true);
 }
+const screens = {home, search, results, help};
+
 function render() {
  const panelScroll = app.querySelector('.filter-panel')?.scrollTop || 0;
- const optionsScroll = app.querySelector('.ipc-options')?.scrollTop || 0;
+ const optionsScroll = new Map([...app.querySelectorAll('.ipc-options')].map(list => [list.id, list.scrollTop]));
  app.classList.toggle('apple-theme',currentTheme === 'apple');
  app.classList.toggle('v5-theme',currentTheme === 'v5');
  app.classList.toggle('dark-mode',darkMode);
  app.classList.toggle('subpage',state.screen!=='home');
  app.classList.toggle('has-filter-actions',state.screen==='search'&&state.filters);
  app.classList.toggle('has-pagination',state.screen==='results');
- app.innerHTML=state.screen==='home'?home():state.screen==='search'?search():results();
+ app.innerHTML = screens[state.screen]();
  chipResizeObserver?.disconnect();
  const chips = app.querySelector('.chips');
  if (chips) {
@@ -573,14 +662,12 @@ function render() {
    chipResizeObserver?.observe(chips);
  }
  const panel = app.querySelector('.filter-panel');
- const options = app.querySelector('.ipc-options');
  if (panel) panel.scrollTop = panelScroll;
- if (options) options.scrollTop = optionsScroll;
+ app.querySelectorAll('.ipc-options').forEach(list => list.scrollTop = optionsScroll.get(list.id) || 0);
  document.getElementById('query')?.addEventListener('input', event => state.query = event.target.value);
  panel?.querySelectorAll('[data-filter]').forEach(input => {
    const value = state.filterValues[input.dataset.filter];
-   if (input.type === 'radio') input.checked = input.value === (value || '');
-   else if (value !== undefined) input.value = value;
+   if (value !== undefined) input.value = value;
  });
  updatePartialChecks();
 }
@@ -599,6 +686,7 @@ function openCategory(category, preserveQuery = false) {
  state.category = category;
  if (!preserveQuery) {
    state.query = '';
+   state.showSearchTabs = false;
    clearImage();
  }
  resetFilters();
@@ -673,28 +761,30 @@ function searchableFields(row, index, category) {
  return {number:row[1], owner:row[2], publication, application, registration, status, collection, classes, brandType};
 }
 
-function searchRecords(from, to) {
- const {category, filterValues, selectedClasses, image} = state;
- // Free-form queries display the category's demo catalog. Explicit filters can refine it.
- const records = data[category].map((row, index) => {
-   const fields = searchableFields(row, index, category);
-   for (const key of ['number','owner','application','registration','author','applicant']) {
-     const term = normalize(filterValues[key]);
-     if (term && !normalize(fields[key]).includes(term)) return null;
-   }
-   if (filterValues.collection && filterValues.collection !== fields.collection) return null;
-   if (filterValues.status && filterValues.status !== fields.status) return null;
-   if (selectedClasses.length && !selectedClasses.some(code => fields.classes.includes(code))) return null;
-   if (category === 'brands' && !state.brandTypes.includes(fields.brandType)) return null;
-   if (from) {
-     const dateKind = filterValues.dateKind || {patents:'publication', brands:'application'}[category] || 'registration';
-     const date = documentDate(fields[dateKind]);
-     if (!date || date < from || date > (to || from)) return null;
-   }
-   const distance = isVisualSearch() && image ? image.distances[category]?.[index] ?? Infinity : 0;
-   return distance <= 0.48 ? {row, index, distance} : null;
- });
- return records.filter(Boolean).sort((a, b) => a.distance - b.distance);
+function matchesResultFilters(fields, from, to) {
+ const {category, filterValues, selectedClasses, brandTypes} = state;
+ for (const key of ['number','owner','application','registration','author','applicant']) {
+   const term = normalize(filterValues[key]);
+   if (term && !normalize(fields[key]).includes(term)) return false;
+ }
+ if (filterValues.collection?.length && !filterValues.collection.includes(fields.collection)) return false;
+ if (filterValues.status?.length && !filterValues.status.includes(fields.status)) return false;
+ if (selectedClasses.length && !selectedClasses.some(code => fields.classes.includes(code))) return false;
+ if (category === 'brands' && !brandTypes.includes(fields.brandType)) return false;
+ if (!from) return true;
+ const dateKind = filterValues.dateKind || {patents:'publication', brands:'application'}[category] || 'registration';
+ const date = documentDate(fields[dateKind]);
+ return date !== null && date >= from && date <= (to || from);
+}
+
+function rankDemoResults(from, to) {
+ const {category, image} = state;
+ const imageDistances = isVisualSearch() ? image?.distances[category] : null;
+ return data[category].map((row, index) => ({
+   row, index,
+   matchesFilters: matchesResultFilters(searchableFields(row, index, category), from, to),
+   distance: imageDistances ? imageDistances[index] ?? 1 : 0
+ })).sort((a, b) => Number(b.matchesFilters) - Number(a.matchesFilters) || a.distance - b.distance);
 }
 
 function doSearch() {
@@ -712,13 +802,15 @@ function doSearch() {
    render();
  }
  if (!validateDates(from, to)) return;
- matchedRecords = searchRecords(from, to);
+ resultRecords = rankDemoResults(from, to);
  appliedFilters = filterSnapshot();
+ if (state.screen === 'home') state.showSearchTabs = true;
  state.screen = 'results';
  state.resultPage = 1;
  state.filters = false;
  state.pickerOpen = false;
  state.pickerQuery = '';
+ state.patentPickers.clear();
  state.expanded = null;
  render();
  scrollTo(0,0);
@@ -890,6 +982,28 @@ app.addEventListener('click', event => {
    render();
    return app.querySelector('[data-card="' + index + '"]')?.focus({preventScroll:true});
  }
+ const {patentPicker, patentOption, patentFilterAction} = button.dataset;
+ if (patentPicker) {
+   if (state.patentPickers.has(patentPicker)) state.patentPickers.delete(patentPicker);
+   else state.patentPickers.add(patentPicker);
+   render();
+   return app.querySelector(`[data-patent-picker="${patentPicker}"]`)?.focus({preventScroll:true});
+ }
+ if (patentOption || patentFilterAction) {
+   const field = button.closest('[data-patent-filter]').dataset.patentFilter;
+   let choices = [];
+   if (patentFilterAction === 'all') choices = Object.keys(patentFilterChoices[field]);
+   else if (patentOption) {
+     const selected = state.filterValues[field] || [];
+     choices = selected.includes(patentOption)
+       ? selected.filter(option => option !== patentOption) : [...selected, patentOption];
+   }
+   setPatentChoices(field, choices);
+   const selector = patentOption ? `[data-patent-option="${patentOption}"]` :
+     `[data-patent-filter-action="${patentFilterAction}"]`;
+   render();
+   return app.querySelector(`[data-patent-filter="${field}"] ${selector}`)?.focus({preventScroll:true});
+ }
  if (button.matches('[data-class-toggle]')) {
    state.pickerOpen = !state.pickerOpen;
    state.pickerQuery = '';
@@ -913,6 +1027,7 @@ app.addEventListener('click', event => {
      state.screen = 'home';
      state.category = null;
      state.query = '';
+     state.showSearchTabs = false;
      clearImage();
      resetFilters();
      render();
@@ -942,11 +1057,21 @@ app.addEventListener('click', event => {
      else document.exitFullscreen?.();
      break;
    case 'share':
-     navigator.clipboard?.writeText(categories[state.category].title + ': ' + state.query + ' — найдено ' + matchedRecords.length)
+     navigator.clipboard?.writeText(categories[state.category].title + ': ' + state.query + ' — найдено: ' + resultCount())
        .then(() => alert('Краткая сводка результатов скопирована'));
      break;
    case 'help':
-     alert('Выберите вид поиска и нажмите стрелку. Чтобы сузить выдачу, откройте фильтры.');
+     state.screen = 'help';
+     state.helpExpanded = false;
+     render();
+     scrollTo(0,0);
+     app.querySelector('.hero h1')?.focus({preventScroll:true});
+     break;
+   case 'toggle-guide':
+     state.helpExpanded = !state.helpExpanded;
+     button.setAttribute('aria-expanded', state.helpExpanded);
+     button.querySelector('span').textContent = state.helpExpanded ? '−' : '+';
+     app.querySelector('#guide-objects').hidden = !state.helpExpanded;
      break;
    case 'platform':
      alert('В демо переход на внешнюю платформу не настроен.');
