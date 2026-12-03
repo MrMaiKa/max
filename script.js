@@ -111,17 +111,17 @@ const niceClasses=[
 ];
 const resultsPerPage = 10;
 const demoResultPages = 3;
-const brandTypes = ['Международлные товарные знаки', 'Регистрация товарного знака', 'Заявка на товарный знак', 'Географические указания России', 'Международные географические указания', 'Наименования мест происхождения товара России', 'Международные наименования мест происхождения товара'];
-const defaultBrandTypes = ['Международлные товарные знаки', 'Регистрация товарного знака', 'Заявка на товарный знак'];
+const brandTypes = ['Бренды России', 'Общеизвестные бренды России', 'Международные бренды', 'Географические указания России', 'Географические указания международные', 'Наименования мест происхождения товаров России', 'Наименования мест происхождения товаров международные'];
+const defaultBrandTypes = ['Бренды России', 'Общеизвестные бренды России', 'Международные бренды'];
 const patentCollections = [
  ['Россия и страны СНГ', [
    ['ru-before', 'Россия до 1994 года'], ['ru-after', 'Россия с 1994 года'], ['cis', 'Патентные документы СНГ']
  ]],
  ['Другие страны', [
-   ['africa', 'ARIPO и OAPI'], ['cn', 'Китай'], ['ch', 'Швейцария'], ['au', 'Австралия'],
-   ['gb', 'Великобритания'], ['kr', 'Корея'], ['ca', 'Канада'], ['at', 'Австрия'], ['jp', 'Япония'],
-   ['ep', 'Европейское патентное ведомство'], ['de', 'Германия'], ['fr', 'Франция'], ['wo', 'Заявки договора о патентной кооперации'], 
-   ['us', 'США'], ['small', 'Другие страны']
+   ['au', 'Австралия'], ['at', 'Австрия'], ['de', 'Германия'], ['small', 'Другие страны'],
+   ['ep', 'Европейское патентное ведомство'], ['wo', 'Заявки договора о патентной кооперации'],
+   ['ca', 'Канада'], ['cn', 'Китай'], ['kr', 'Корея'], ['us', 'США'], ['fr', 'Франция'],
+   ['ch', 'Швейцария'], ['jp', 'Япония'], ['africa', 'ARIPO и OAPI']
  ]]
 ];
 const patentFilterChoices = {
@@ -136,7 +136,7 @@ const filterLabels = {
 const classifierNames = {ipc:'МПК', nice:'МКТУ', locarno:'МКПО'};
 const state = {
  screen:'home', category:null, query:'', showSearchTabs:false, filters:false, expanded:null, resultPage:1, helpExpanded:false,
- filterValues:{}, selectedClasses:[], brandTypes:[], pickerOpen:false, patentPickers:new Set(),
+ filterValues:{}, selectedClasses:[], brandTypes:[], pickerOpen:false, brandPickerOpen:false, patentPickers:new Set(),
  pickerExpanded:null, pickerQuery:'', image:null, imageError:'', imagePending:false, requestId:0
 };
 let appliedFilters = filterSnapshot();
@@ -158,6 +158,7 @@ function resetFilters() {
  state.selectedClasses = [];
  state.brandTypes = state.category === 'brands' ? [...defaultBrandTypes] : [];
  state.pickerOpen = false;
+ state.brandPickerOpen = false;
  state.pickerExpanded = null;
  state.pickerQuery = '';
  state.patentPickers.clear();
@@ -503,10 +504,18 @@ function dateFilter(cat) {
 
 function brandTypeFilter() {
  const all = state.brandTypes.length === brandTypes.length;
- return '<fieldset class="field brand-filter"><legend>Тип бренда</legend><div class="checks">' +
+ const summary = all ? 'Все типы брендов' : state.brandTypes.length
+   ? 'Выбрано (' + state.brandTypes.length + '): ' + state.brandTypes.join(', ') : 'Не выбрано';
+ return '<div class="field brand-filter ipc-field"><span>Тип бренда</span><div class="ipc-picker">' +
+   '<button class="ipc-trigger" type="button" data-brand-toggle aria-expanded="' + state.brandPickerOpen +
+   '" aria-controls="brand-type-options"><span>' + safe(summary) + '</span>' +
+   '<span class="ipc-caret" aria-hidden="true">' + (state.brandPickerOpen ? '⌃' : '⌄') + '</span></button>' +
+   (state.brandPickerOpen ? '<div class="ipc-options" id="brand-type-options"><div class="checks">' +
    '<label><input type="checkbox" data-brand-all' + (all ? ' checked' : '') + '> Все типы брендов</label>' +
    brandTypes.map(type => '<label><input type="checkbox" data-brand-type="' + type + '"' +
-     (state.brandTypes.includes(type) ? ' checked' : '') + '> ' + type + '</label>').join('') + '</div></fieldset>';
+     (state.brandTypes.includes(type) ? ' checked' : '') + '> ' + type + '</label>').join('') +
+   '</div><div class="nice-actions"><button type="button" data-brand-clear>Сбросить выбор</button>' +
+   '<button type="button" data-brand-toggle>Готово</button></div></div>' : '') + '</div></div>';
 }
 
 function filterFields(cat) {
@@ -1008,6 +1017,16 @@ app.addEventListener('click', event => {
    state.pickerQuery = '';
    render();
    return app.querySelector(state.pickerOpen ? '[data-class-search]' : '[data-class-toggle]')?.focus({preventScroll:true});
+ }
+ if (button.matches('[data-brand-toggle]')) {
+   state.brandPickerOpen = !state.brandPickerOpen;
+   render();
+   return app.querySelector('[data-brand-toggle]')?.focus({preventScroll:true});
+ }
+ if (button.matches('[data-brand-clear]')) {
+   state.brandTypes = [];
+   render();
+   return app.querySelector('[data-brand-clear]')?.focus({preventScroll:true});
  }
  if (classExpand || classCode || button.matches('[data-class-clear]')) {
    if (classExpand) state.pickerExpanded = state.pickerExpanded === classExpand ? null : classExpand;

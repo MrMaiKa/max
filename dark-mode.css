@@ -87,6 +87,7 @@
 .app.dark-mode .searchbox input { color: var(--night-text); }
 .app.dark-mode :is(.searchbox input, .field input)::placeholder { color: var(--night-muted); opacity: .82; }
 .app.dark-mode :is(.field span, .ipc-field>span, .ipc-trigger span) { color: var(--night-text); }
+.app.dark-mode .brand-filter .checks label { color: var(--night-text); }
 .app.dark-mode :is(.ipc-choice span, .ipc-class span, .nice-field .nice-note, .nice-group-toggle small) { color: var(--night-muted); }
 .app.dark-mode :is(.ipc-options, .ipc-section, .nice-group, .nice-actions) { border-color: var(--night-border); }
 .app.dark-mode :is(.filter-toggle, .chip, .filter-toggle .filter-icon, .filter-toggle .chevron, .ipc-trigger .ipc-caret, .external-icon) { color: var(--night-accent); }

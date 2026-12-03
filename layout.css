@@ -288,6 +288,7 @@
 .filter-error { color: #a41530; margin-block: 8px 0; }
 .dark-mode .filter-error { color: #ffb4c2; }
 .app .brand-filter .checks label { display: flex; align-items: center; gap: 8px; font-size: clamp(14px, 2.6vw, 20px); }
+.app .brand-filter .ipc-options .checks { padding: 8px 17px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .app .brand-filter .checks input,
 .app .classifier-bulk input { flex: none; width: 19px; height: 19px; margin: 0; accent-color: #3f6bc4; }
 .app .patent-filter-option { align-items: center; }
