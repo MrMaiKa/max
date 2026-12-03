@@ -111,18 +111,17 @@ const niceClasses=[
 ];
 const resultsPerPage = 10;
 const demoResultPages = 3;
-const brandTypes = ['МР ТЗ', 'ГУ РФ', 'ГУ МР', 'НМПТ РФ', 'НМПТ ГУ', 'Регистрация', 'Заявка'];
-const defaultBrandTypes = ['МР ТЗ', 'Регистрация', 'Заявка'];
+const brandTypes = ['Международлные товарные знаки', 'Регистрация товарного знака', 'Заявка на товарный знак', 'Географические указания России', 'Международные географические указания', 'Наименования мест происхождения товара России', 'Международные наименования мест происхождения товара'];
+const defaultBrandTypes = ['Международлные товарные знаки', 'Регистрация товарного знака', 'Заявка на товарный знак'];
 const patentCollections = [
  ['Россия и страны СНГ', [
    ['ru-before', 'Россия до 1994 года'], ['ru-after', 'Россия с 1994 года'], ['cis', 'Патентные документы СНГ']
  ]],
- ['Промышленные образцы России', [['ru-design', 'Промышленные образцы России']]],
- ['Минимум РСТ', [
+ ['Другие страны', [
    ['africa', 'ARIPO и OAPI'], ['cn', 'Китай'], ['ch', 'Швейцария'], ['au', 'Австралия'],
    ['gb', 'Великобритания'], ['kr', 'Корея'], ['ca', 'Канада'], ['at', 'Австрия'], ['jp', 'Япония'],
-   ['ep', 'ЕПВ'], ['de', 'Германия'], ['fr', 'Франция'], ['wo', 'Заявки РСТ'], ['us', 'США'],
-   ['small', 'Страны с малым патентным фондом']
+   ['ep', 'Европейское патентное ведомство'], ['de', 'Германия'], ['fr', 'Франция'], ['wo', 'Заявки договора о патентной кооперации'], 
+   ['us', 'США'], ['small', 'Другие страны']
  ]]
 ];
 const patentFilterChoices = {
@@ -571,7 +570,7 @@ function resultCard(row, index, number) {
  const patent = state.category === 'patents';
  const expanded = state.expanded === index;
  const info = globalThis.documentDetails?.[state.category]?.[index];
- const status = statusLabels[info?.status] ? info.status : 'unknown';
+ const status = patent ? (statusLabels[info?.status] ? info.status : 'unknown') : '';
  const database = !patent && row[0].startsWith('База данных');
  const registry = patent ? (/^RU \d+ U/.test(row[1]) ? 'RUPM' : 'RUPAT') : (database ? 'DB' : 'EVM');
  const redirect = registryRedirect(registry, row[1], patent ? 'патент' : (database ? 'базу данных' : 'программу для ЭВМ'));
@@ -579,7 +578,7 @@ function resultCard(row, index, number) {
    ? '<span class="patent-card-actions">' + redirect + '<span class="status-dot ' + status +
      '" role="img" aria-label="' + safe(statusLabels[status]) + '" title="' + safe(statusLabels[status]) + '"></span></span>'
    : redirect;
- const statusBadge = expanded || !patent
+ const statusBadge = patent && expanded
    ? '<span class="status-badge ' + status + '">' + statusLabels[status] + '</span>'
    : '';
  return '<article class="card" data-result-card="' + index + '"><div class="card-title">' +
@@ -750,7 +749,7 @@ function searchableFields(row, index, category) {
  const publication = patent ? row[1] : '';
  const application = visualRecord?.application ?? row[3];
  const registration = visualRecord?.registration ?? (patent ? '' : row[1]);
- const status = globalThis.documentDetails?.[category]?.[index]?.status || 'unknown';
+ const status = patent ? (globalThis.documentDetails?.patents?.[index]?.status || 'unknown') : '';
  const collection = patent && row[1].startsWith('RU ')
    ? (documentDate(publication) < 19940101 ? 'ru-before' : 'ru-after')
    : '';
