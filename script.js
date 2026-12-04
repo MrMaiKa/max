@@ -1,7 +1,7 @@
 const categories = {
  patents: {title:'Патенты', tab:'Патенты', subtitle:'Изобретения и полезные модели', classifier:'ipc'},
  brands: {title:'Бренды', tab:'Товарные знаки', subtitle:'Товарные знаки и логотипы', classifier:'nice'},
- design: {title:'Дизайны', tab:'Промышленные образцы', subtitle:'Промышленные образцы', classifier:'locarno'},
+ design: {title:'Дизайн', tab:'Промышленные образцы', subtitle:'Промышленные образцы', classifier:'locarno'},
  software: {title:'Софт', tab:'Программы для ЭВМ', subtitle:'Программы для ЭВМ и базы данных'}
 };
 const patents=[
